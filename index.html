@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <link rel = "stylesheet" href = "style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ストップウォッチ</title>
+</head>
+<body>
+    <header>
+        <h1>ストップウォッチ</h1>
+    </header>
+
+    <main>
+        <section>
+            <p id ="count">00:00:00:00</p>
+            <button onclick="countstart()">Start</button> 
+            <button onclick="reset()">Reset</button>  
+            <button onclick="countstop()">Stop</button> 
+        </section>
+    </main>
+
+    <script>
+        let milliseconds = 0;
+        let timer = null;
+
+        function countstart(){
+            if (timer !== null) return;
+            timer = setInterval(function(){milliseconds = milliseconds + 10;
+            document.getElementById("count").textContent = getTime();
+            },10);
+        }
+
+        function getTime(){
+            let ms = Math.floor(milliseconds % 1000 / 10);
+            let s = Math.floor(milliseconds / 1000 % 60);
+            let m = Math.floor(milliseconds / 60000 % 60);
+            let h = Math.floor(milliseconds / 3600000);
+
+            return pad(h) + ":" + pad(m) + ":" + pad(s) + ":" + pad(ms)
+        }
+
+        function pad(n){
+            return n < 10 ? "0" + n : n;
+        }
+
+        function countstop(){
+            clearInterval(timer);
+            timer = null;
+        }
+
+        function reset(){
+            clearInterval(timer);  
+            timer = null;     
+            milliseconds = 0;
+            document.getElementById("count").textContent = "00:00:00:00";
+        }
+    </script>
+
+</body>
+</html>
